@@ -13,6 +13,10 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
         fh.write(LINE)
+    with open(os.path.join(out_dir, "entry.txt"), encoding="utf-8") as fh:
+        written = fh.read()
+    if written != LINE or not 1 <= len(written) <= 199 or not written.strip():
+        raise SystemExit("entry.txt failed self-check")
 
 
 if __name__ == "__main__":
